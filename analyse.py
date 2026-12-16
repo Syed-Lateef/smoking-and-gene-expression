@@ -88,6 +88,7 @@ def main():
 
     report = dict(
         audit=audit,
+        coverage=json.loads((OUT / "full-check.json").read_text()),
         ranks=[
             dict(rank=i, p=rows[i - 1]["p"], row=rows[i - 1]["row"])
             for i in [1, 2, 3, 7, 84, 597, 1471, 16008, len(rows)]

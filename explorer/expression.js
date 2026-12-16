@@ -65,6 +65,7 @@ export function expressionPanels() {
  )}
  <div class="ge-divider"></div>
  ${pair(`<h4>From the course file to the test</h4><p>I used the GeneSpring file supplied for my IISc coursework. The signals were already normalised, so the sample columns were on a comparable scale.</p><p>I kept rows with a gene label and usable variation. If all 48 readings are identical, there’s no variation to estimate the uncertainty.</p>`, live("audit"))}
+ <h4>Would keeping the unnamed rows change the conclusion?</h4>${live("coverage")}
  <p class="ge-note">The published summary holds four averages and a measure of variation for each retained row. The five examples also have counts by signal range. No individual records are needed to reproduce the tests.</p>`,
     ),
     panel(

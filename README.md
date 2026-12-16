@@ -10,6 +10,19 @@ The second pattern looks striking. But we looked at **32,016 measurements**. Wit
 
 **The short answer** is that 597 measurements stood out individually at a cutoff of 0.05. After accounting for all the tests, none met the statistical threshold. This leaves open the possibility of a similar association in both groups or differences too small to detect here.
 
+## Does filtering by gene name matter?
+
+The file has 41,093 data rows plus a header. Each row has **48 samples** across four groups of 12. The original coursework asks whether the smoking difference varies by sex. I checked it twice, once with gene names and once with every usable row.
+
+| Rows tested | Probe count | Unadjusted p ≤ 0.05 | After 5% Benjamini–Hochberg correction |
+|---|---:|---:|---:|
+| Named only | 32,016 | 597 | 0 |
+| All usable | 41,086 | 811 | 0 |
+
+Seven rows in the full file lack within-group variation. A missing gene name alone does not prevent a test. [The independent cross-check](check_all.py) fits a model with two separate effects, then allows the smoking difference to vary by sex. The extra term reduces residual error by one degree of freedom. I compare that reduction with the remaining error per degree of freedom using F(1, 44). The p-values agree with the four-mean calculation. Neither analysis establishes that the effect is absent.
+
+The [aggregate check](results/full-check.json) is included. The four course lists cover distinct names. Exact matches in the usable table were 121/125 for DNA repair, 29/31 for free radical response, 126/137 for natural killer cell activity and 101/113 for processing foreign compounds. Coverage alone provides no evidence of an association. With the original course file and its four reference lists in the same folder, run `python check_all.py "Raw Data_GeneSpring.txt"` before `python analyse.py` to regenerate it. No individual measurements are exported.
+
 ## Try the interactive charts
 
 From the repository folder, run the following command and open the [local explorer](http://127.0.0.1:8000/explorer/). The charts use the included results. No additional downloads or Python packages are needed to view them.

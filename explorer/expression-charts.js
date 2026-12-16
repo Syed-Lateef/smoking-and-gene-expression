@@ -59,7 +59,29 @@ export function bindExpression(root, signal, data) {
     get(`[data-view="${id}"]`).innerHTML = html;
   };
   const on = (el, event, fn) => el.addEventListener(event, fn, { signal });
-  const { examples, audit, results, ranks, bins } = data;
+  const { examples, audit, results, ranks, bins, coverage } = data;
+  show(
+    "coverage",
+    `<p>I repeated the comparison on the entire file. Only ${coverage.excluded} rows lacked enough variation within groups to estimate uncertainty. Each row uses the same 48 samples.</p>
+  ${[
+    ["With a gene label", coverage.annotated],
+    ["With or without a label", coverage.all],
+  ]
+    .map(
+      ([label, x]) =>
+        `<div class="ge-line"><span>${label} · ${n(x.tested)} tested</span><b>${x.raw} flagged → ${x.adjusted} after correction</b></div>`,
+    )
+    .join("")}
+  <p>The first count uses a 5% threshold for each test. The second adjusts for testing many rows together. Neither analysis found a signal that passed this stricter check.</p>
+    <details><summary>Which reference lists did the chip cover?</summary><p>Each count shows how many distinct names on a course list appear in the usable rows. One name can appear on several rows.</p>
+    ${Object.entries(coverage.lists)
+      .map(
+        ([label, v]) =>
+          `<div class="ge-line"><span>${label}</span><b>${v.present} of ${v.total}</b></div>`,
+      )
+      .join("")}
+    <p>A match here only confirms that a name appears in the table. It says nothing about an effect of smoking.</p></details>`,
+  );
   const inputs = ["row", "sample-row", "method-row"].map(control);
   let group = 0;
   const groups = get("[data-groups]");

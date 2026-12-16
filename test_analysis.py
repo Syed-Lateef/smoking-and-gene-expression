@@ -69,3 +69,21 @@ class Study(unittest.TestCase):
         for check in r["results"]:
             self.assertEqual(sum(x <= check["level"] for x in ps), check["raw"])
             self.assertEqual(sum(corrected <= check["level"]), check["adjusted"])
+
+
+class CoverageCheck(unittest.TestCase):
+    def test_full_file_and_subset(self):
+        import json
+        from pathlib import Path
+
+        report = json.loads((Path(__file__).parent / "results/report.json").read_text())
+        c = report["coverage"]
+        self.assertEqual(c["samples"], 4 * report["audit"]["group_size"])
+        self.assertEqual(c["all"]["tested"] + c["excluded"], c["rows"])
+        self.assertEqual(c["annotated"]["tested"], report["n"])
+        self.assertEqual(
+            c["annotated"]["raw"],
+            next(r["raw"] for r in report["results"] if r["level"] == 0.05),
+        )
+        self.assertEqual(c["all"]["adjusted"], 0)
+        self.assertEqual(len(c["lists"]), 4)

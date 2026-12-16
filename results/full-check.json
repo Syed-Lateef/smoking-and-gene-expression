@@ -1,0 +1,33 @@
+{
+  "lists": {
+    "DNA repair": {
+      "total": 125,
+      "present": 121
+    },
+    "Free radical response": {
+      "total": 31,
+      "present": 29
+    },
+    "Natural killer cell activity": {
+      "total": 137,
+      "present": 126
+    },
+    "Processing foreign compounds": {
+      "total": 113,
+      "present": 101
+    }
+  },
+  "rows": 41093,
+  "samples": 48,
+  "excluded": 7,
+  "all": {
+    "tested": 41086,
+    "raw": 811,
+    "adjusted": 0
+  },
+  "annotated": {
+    "tested": 32016,
+    "raw": 597,
+    "adjusted": 0
+  }
+}
