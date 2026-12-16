@@ -24,3 +24,48 @@ class Study(unittest.TestCase):
         self.assertEqual(
             sum(json.loads((ROOT / "results/report.json").read_text())["bins"]), len(ps)
         )
+
+    def test_audit_and_distributions(self):
+        r = json.loads((ROOT / "results/report.json").read_text())
+        a = r["audit"]
+        self.assertEqual(a["rows"] - sum(a["excluded"].values()), r["n"])
+        for example in r["examples"]:
+            self.assertEqual(len(example["counts"]), 4)
+            for bins, mean in zip(example["counts"], example["means"]):
+                self.assertEqual(sum(bins), 12)
+                lower = sum((example["start"] + j) * k for j, k in enumerate(bins)) / 12
+                self.assertTrue(lower <= mean < lower + 1)
+
+    def test_examples_match_source_and_ranks(self):
+        r = json.loads((ROOT / "results/report.json").read_text())
+        with (ROOT / "results/tests.csv").open() as source:
+            tests = list(csv.DictReader(source))
+        with (ROOT / "data/groups.csv").open() as source:
+            groups = {
+                int(row[0]): list(map(float, row[1:]))
+                for row in list(csv.reader(source))[1:]
+            }
+        for e in r["examples"]:
+            self.assertEqual(groups[e["row"]][:4], e["means"])
+            self.assertAlmostEqual(e["women"] - e["men"], e["diff"])
+            self.assertAlmostEqual(e["se"] ** 2, groups[e["row"]][-1] / 132)
+        for e in r["examples"] + r["ranks"]:
+            row = tests[e["rank"] - 1]
+            self.assertEqual(int(row["row"]), e["row"])
+            self.assertAlmostEqual(float(row["p"]), e["p"])
+
+    def test_all_cutoffs_against_scipy(self):
+        from scipy.stats import false_discovery_control
+
+        r = json.loads((ROOT / "results/report.json").read_text())
+        with (ROOT / "results/tests.csv").open() as source:
+            rows = list(csv.DictReader(source))
+        ps = [float(row["p"]) for row in rows]
+        corrected = false_discovery_control(ps, method="bh")
+        self.assertLess(
+            max(abs(x - float(row["adjusted_p"])) for x, row in zip(corrected, rows)),
+            1e-12,
+        )
+        for check in r["results"]:
+            self.assertEqual(sum(x <= check["level"] for x in ps), check["raw"])
+            self.assertEqual(sum(corrected <= check["level"]), check["adjusted"])

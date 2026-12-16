@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smoking and Gene Expression · Compare the gaps</title>
+    <link rel="stylesheet" href="expression.css" />
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 1040px;
+        padding: 22px 5vw 60px;
+        color: #142a49;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        position: sticky;
+        top: 0;
+        padding: 14px 0;
+        z-index: 4;
+        border-bottom: 1px solid #dae4f2;
+        background: white;
+        font-size: 14px;
+      }
+      a {
+        color: #214cb1;
+      }
+      h1,
+      h3 {
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: clamp(23px, 3vw, 32px);
+        margin: 0 0 24px;
+      }
+      section {
+        padding: 36px 0 20px;
+        scroll-margin-top: 48px;
+      }
+      @media (max-width: 810px) {
+        nav {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Smoking and Gene Expression</h1>
+    <nav aria-label="Project sections"></nav>
+    <main>Loading the group comparisons…</main>
+    <script type="module">
+      import { expressionPanels } from "./expression.js";
+      import { bindExpression } from "./expression-charts.js";
+      const main = document.querySelector("main");
+      try {
+        const response = await fetch("../results/report.json");
+        if (!response.ok) throw Error("Missing analysis");
+        const data = await response.json();
+        const panels = expressionPanels();
+        document.querySelector("nav").innerHTML = panels
+          .map((p) => `<a href="#${p.title}">${p.title}</a>`)
+          .join("");
+        main.innerHTML = panels
+          .map((p) => `<section id="${p.title}">${p.html}</section>`)
+          .join("");
+        bindExpression(main, new AbortController().signal, data);
+      } catch (error) {
+        main.textContent =
+          "Unable to load results. Serve the repository root as described in the README.";
+        throw error;
+      }
+    </script>
+  </body>
+</html>

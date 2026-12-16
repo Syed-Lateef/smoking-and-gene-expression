@@ -1,0 +1,339 @@
+.ge-study {
+  container-type: inline-size;
+  color: #162f51;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+  --blue: #2556cd;
+  --mint: #007a70;
+}
+.ge-study * {
+  box-sizing: border-box;
+}
+.ge-study .ge-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3.5cqw, 44px);
+  align-items: start;
+}
+.ge-study .ge-pair > div {
+  min-width: 0;
+}
+.ge-study .ge-card {
+  padding: clamp(14px, 2.2cqw, 26px);
+  border: 1px solid #d8e5f4;
+  border-radius: 16px;
+  background: #f6f9fe;
+  font-size: 14px;
+}
+.ge-study .ge-card p,
+.ge-study .ge-card .ge-callout p {
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+.ge-study p {
+  margin: 0;
+  color: #455672;
+}
+.ge-study p + p,
+.ge-study aside {
+  margin-top: 14px;
+}
+.ge-study aside {
+  border-left: 2px solid #99b7ed;
+  padding-left: 14px;
+  color: #244574;
+}
+.ge-study h4 {
+  font-size: 17px;
+  margin: 0 0 9px;
+}
+.ge-study .ge-card h4 {
+  margin: 0 0 6px;
+}
+.ge-study .ge-divider {
+  height: 1px;
+  background: #dce5f3;
+  margin: 30px 0;
+}
+.ge-study small {
+  display: block;
+  font-size: 13px;
+  color: #536885;
+}
+.ge-study .ge-select,
+.ge-study .ge-slider,
+.ge-study .ge-bar > div:first-child,
+.ge-axis,
+.ge-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ge-study .ge-select {
+  margin-bottom: 16px;
+  font-weight: 550;
+}
+.ge-study select,
+.ge-study button,
+.ge-study input {
+  font: inherit;
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+.ge-study select {
+  max-width: 100%;
+  font-size: 14px;
+  color: #204bab;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #b7c9e3;
+  background: #fff;
+}
+.ge-study .ge-select select {
+  min-width: min(114px, 100%);
+}
+.ge-study button:focus-visible,
+.ge-study select:focus-visible,
+.ge-study input:focus-visible {
+  outline: 2px solid #2667cd;
+  outline-offset: 2px;
+}
+.ge-study .ge-axis {
+  font-size: 12px;
+  color: #586b86;
+  margin-top: 5px;
+}
+.ge-study .ge-figure {
+  border-radius: 16px;
+  background: linear-gradient(120deg, #112849, #123f58);
+  color: white;
+  margin: 18px 0;
+  padding: 16px 6% 18px;
+}
+.ge-figure svg {
+  display: block;
+  width: 100%;
+}
+.ge-figure div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5%;
+  font-size: clamp(12px, 1.45cqw, 15px);
+}
+.ge-study .ge-bar {
+  margin: 13px 0;
+}
+.ge-study .ge-track {
+  background: #dfe8f6;
+  border-radius: 4px;
+  height: 11px;
+  position: relative;
+  margin-top: 5px;
+}
+.ge-track i {
+  display: block;
+  background: #738aaf;
+  height: 100%;
+  border-radius: 4px;
+}
+.ge-smoker .ge-track i,
+.ge-count .ge-track i {
+  background: var(--blue);
+}
+.ge-delta .ge-track {
+  height: 15px;
+}
+.ge-delta .ge-track i {
+  position: absolute;
+  background: var(--blue);
+}
+.ge-delta:nth-of-type(3) .ge-track i {
+  background: var(--mint);
+}
+.ge-delta .ge-track:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  top: -3px;
+  bottom: -3px;
+  background: #426489;
+}
+.ge-study .ge-callout,
+.ge-study .ge-note {
+  padding: 14px 16px;
+  color: #244574;
+  background: #e9f0fc;
+  border-radius: 10px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.ge-study .ge-callout b {
+  display: block;
+  margin-top: 3px;
+  color: #1746aa;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ge-study .ge-callout p b {
+  display: inline;
+  font: inherit;
+  font-weight: 600;
+}
+.ge-study .ge-note {
+  background: #ecf8f6;
+  color: #185453;
+  margin: 24px 0 14px;
+  max-width: none;
+  font-size: 15px;
+}
+.ge-study .ge-note b {
+  color: #12524c;
+}
+.ge-study a,
+.ge-study summary {
+  color: #2053bc;
+  cursor: pointer;
+}
+.ge-study .ge-sources {
+  font-size: 14px;
+}
+.ge-study .ge-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.ge-study .ge-groups button {
+  display: block;
+  text-align: left;
+  line-height: 1.4;
+  padding: 12px 10px;
+  border: 1px solid #d6e2f3;
+  background: white;
+  color: #324b6e;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.ge-groups strong {
+  display: block;
+  margin-top: 4px;
+}
+.ge-study .ge-groups button[aria-pressed="true"] {
+  background: #eaf2ff;
+  border-color: #4573d6;
+  color: #1546ac;
+}
+.ge-study .ge-groups button:hover {
+  border-color: #4573d6;
+}
+.ge-study .ge-tag {
+  color: var(--blue);
+}
+.ge-study .ge-dots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 2px;
+  min-height: 196px;
+  border-bottom: 1px solid #c9d9ee;
+  margin: 10px 0;
+}
+.ge-dots > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+.ge-dots i {
+  display: block;
+  border-radius: 50%;
+  background: var(--mint);
+  width: 10px;
+  height: 10px;
+}
+.ge-dots span {
+  font-size: 12px;
+  margin: 3px 0 6px;
+}
+.ge-dots + small,
+.ge-card p + small {
+  margin-top: 12px;
+}
+.ge-study .ge-line {
+  padding: 10px 0;
+  border-bottom: 1px solid #d7e3f2;
+}
+.ge-line:last-of-type b {
+  color: var(--blue);
+}
+.ge-study .ge-hist {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 162px;
+  margin-top: 20px;
+  border-bottom: 1px solid #bdd0e4;
+}
+.ge-study .ge-hist button {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.ge-hist i {
+  background: #a0b9e5;
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+}
+.ge-hist button:hover i {
+  background: #6083ca;
+}
+.ge-hist button[aria-pressed="true"] i {
+  background: var(--blue);
+}
+.ge-study .ge-slider {
+  margin-top: 14px;
+}
+.ge-study .ge-slider input {
+  width: auto;
+  min-width: 60px;
+  flex: 1;
+  height: 26px;
+}
+.ge-study details p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+@container (max-width:700px) {
+  .ge-study .ge-pair {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width:300px) {
+  .ge-study .ge-card {
+    padding: 12px;
+  }
+  .ge-study .ge-callout {
+    padding: 10px;
+  }
+  .ge-study .ge-dots span {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+  .ge-study .ge-groups button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .ge-study .ge-select select {
+    flex: 1;
+  }
+}
